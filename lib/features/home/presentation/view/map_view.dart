@@ -2,23 +2,16 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_maps_app/core/bloc/settings_bloc.dart';
-import 'package:flutter_maps_app/core/client/maps_client.dart';
-import 'package:flutter_maps_app/core/model/map_models.dart';
+import 'package:flutter_maps_app/core/client/i_maps_client.dart';
 import 'package:flutter_maps_app/core/model/response/directions/compute_routes_response.dart';
 import 'package:flutter_maps_app/core/style/app_style.dart';
 import 'package:flutter_maps_app/core/utils/error_handler.dart';
 import 'package:flutter_maps_app/features/home/presentation/bloc/map_bloc.dart';
-import 'package:flutter_maps_app/features/search_place/presentation/view/search_place_view.dart';
+import 'package:flutter_maps_app/features/home/presentation/widgets/map_widget.dart';
 import 'package:flutter_maps_app/l10n/app_localizations.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
-
-part '../widgets/map_destination.dart';
-part '../widgets/map_style_bottom_sheet.dart';
-part '../widgets/map_widget.dart';
-part '../widgets/route_info_card.dart';
 
 class MapPage extends StatelessWidget {
   const MapPage({super.key});
@@ -26,7 +19,7 @@ class MapPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => MapBloc(mapsClient: context.read<MapsClient>()),
+      create: (context) => MapBloc(mapsClient: context.read<IMapsClient>()),
       child: const MapView(),
     );
   }
@@ -225,7 +218,8 @@ class _MapViewState extends State<MapView> {
       } else if (Platform.isIOS && await canLaunchUrl(appleMapsUri)) {
         await launchUrl(appleMapsUri);
       } else {
-        // If native apps aren't found, launch the web version in an external browser
+        // If native apps aren't found, launch the web version
+        // in an external browser
         await launchUrl(googleWebUri, mode: LaunchMode.externalApplication);
       }
     } catch (e) {

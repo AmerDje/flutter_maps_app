@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:flutter_maps_app/core/client/maps_client.dart';
+import 'package:flutter_maps_app/core/client/i_maps_client.dart';
 import 'package:flutter_maps_app/core/model/map_models.dart';
 import 'package:flutter_maps_app/core/model/response/places/place_search_result.dart';
 import 'package:flutter_maps_app/core/utils/error_handler.dart';
@@ -19,7 +19,7 @@ class SearchPlacePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => SearchPlaceBloc(
-        mapsClient: context.read<MapsClient>(),
+        mapsClient: context.read<IMapsClient>(),
       ),
       child: SearchPlaceView(lat: lat, lng: lng),
     );

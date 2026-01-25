@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter_maps_app/core/client/maps_client.dart';
+import 'package:flutter_maps_app/core/client/i_maps_client.dart';
 import 'package:flutter_maps_app/core/model/map_models.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -15,7 +15,7 @@ class DragMapBloc extends Bloc<DragMapEvent, DragMapState> {
     on<GetAddressEvent>(_onGetAddress);
   }
 
-  final MapsClient mapsClient;
+  final IMapsClient mapsClient;
 
   Future<void> _onGetInitialPosition(
     GetInitialPositionEvent event,

@@ -1,4 +1,5 @@
-part of '../view/map_view.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_maps_app/l10n/app_localizations.dart';
 
 class RouteInfoCard extends StatelessWidget {
   const RouteInfoCard({

@@ -1,12 +1,14 @@
 import 'dart:ui';
 
 import 'package:bloc/bloc.dart';
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_maps_app/core/client/maps_client.dart';
+import 'package:flutter_maps_app/core/client/i_maps_client.dart';
 import 'package:flutter_maps_app/core/error/exceptions.dart';
 import 'package:flutter_maps_app/core/model/map_models.dart';
 import 'package:flutter_maps_app/core/model/request/directions/compute_routes_request.dart';
+import 'package:flutter_maps_app/core/utils/map_constants.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 part 'map_event.dart';
@@ -17,24 +19,23 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   MapBloc({required this.mapsClient}) : super(MapState.initial()) {
     on<SetOriginMarkerEvent>(_onSetOriginMarker);
     on<SetDestinationMarkerEvent>(_onSetDestinationMarker);
-    on<SetPolylineEvent>(_onSetPolyline);
+    on<SetPolylineEvent>(_onSetPolyline, transformer: restartable());
     on<ClearMapEvent>(_onClearMap);
   }
 
-  final MapsClient mapsClient;
+  final IMapsClient mapsClient;
 
   void _onSetOriginMarker(SetOriginMarkerEvent event, Emitter<MapState> emit) {
-    const markerId = MarkerId('Current location');
     final updatedMarkers = Map<MarkerId, Marker>.from(state.markers);
 
-    updatedMarkers[markerId] = Marker(
-      markerId: markerId,
+    updatedMarkers[MapMarkerIds.origin] = Marker(
+      markerId: MapMarkerIds.origin,
       position: LatLng(event.lat, event.lng),
       infoWindow: InfoWindow(
         title: event.title,
         snippet: event.snippet,
       ),
-      icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
+      icon: BitmapDescriptor.defaultMarkerWithHue(MapMarkerColors.origin),
     );
 
     emit(
@@ -49,17 +50,16 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     SetDestinationMarkerEvent event,
     Emitter<MapState> emit,
   ) {
-    const markerId = MarkerId('Destination location');
     final updatedMarkers = Map<MarkerId, Marker>.from(state.markers);
 
-    updatedMarkers[markerId] = Marker(
-      markerId: markerId,
+    updatedMarkers[MapMarkerIds.destination] = Marker(
+      markerId: MapMarkerIds.destination,
       position: LatLng(event.lat, event.lng),
       infoWindow: InfoWindow(
         title: event.title,
         snippet: event.snippet,
       ),
-      icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
+      icon: BitmapDescriptor.defaultMarkerWithHue(MapMarkerColors.destination),
     );
 
     emit(
@@ -121,7 +121,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       final allEncodedPoints = direction.steps.map((s) => s.points).toList();
 
       // 2. Decode them all in ONE background isolate call
-      final List<LatLng> pointList = await compute(
+      final pointList = await compute(
         _decodeAllPolylines,
         allEncodedPoints,
       );
@@ -131,11 +131,10 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         ..insert(0, LatLng(event.origin.lat, event.origin.lng))
         ..add(LatLng(event.destination.lat, event.destination.lng));
 
-      const polylineId = PolylineId('polyline');
       final updatedPolylines = Map<PolylineId, Polyline>.from(state.polylines);
 
-      updatedPolylines[polylineId] = Polyline(
-        polylineId: polylineId,
+      updatedPolylines[MapMarkerIds.polyline] = Polyline(
+        polylineId: MapMarkerIds.polyline,
         points: pointList,
         color: event.polylineColor,
         width: event.width,
@@ -191,7 +190,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
 // This runs entirely in the background isolate
 List<LatLng> _decodeAllPolylines(List<String> encodedStrings) {
-  final List<LatLng> totalPoints = [];
+  final totalPoints = <LatLng>[];
   for (final encoded in encodedStrings) {
     totalPoints.addAll(_decodePolyLine(encoded));
   }

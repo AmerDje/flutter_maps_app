@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter_maps_app/core/client/maps_client.dart';
+import 'package:flutter_maps_app/core/client/i_maps_client.dart';
 import 'package:flutter_maps_app/core/model/request/places/search_place_request.dart';
 import 'package:flutter_maps_app/core/model/response/places/place_search_result.dart';
 import 'package:stream_transform/stream_transform.dart';
@@ -18,7 +18,7 @@ class SearchPlaceBloc extends Bloc<SearchPlaceEvent, SearchPlaceState> {
     );
   }
 
-  final MapsClient mapsClient;
+  final IMapsClient mapsClient;
 
   Future<void> _onSearchPlaceQuery(
     SearchPlaceQueryEvent event,

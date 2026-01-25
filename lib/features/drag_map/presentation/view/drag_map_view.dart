@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_maps_app/core/bloc/settings_bloc.dart';
-import 'package:flutter_maps_app/core/client/maps_client.dart';
+import 'package:flutter_maps_app/core/client/i_maps_client.dart';
 import 'package:flutter_maps_app/core/utils/error_handler.dart';
 import 'package:flutter_maps_app/features/drag_map/presentation/bloc/drag_map_bloc.dart';
 import 'package:flutter_maps_app/l10n/app_localizations.dart';
@@ -20,7 +20,7 @@ class DragMapPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => DragMapBloc(mapsClient: context.read<MapsClient>()),
+      create: (context) => DragMapBloc(mapsClient: context.read<IMapsClient>()),
       child: DragMapView(lat: lat, lng: lng),
     );
   }

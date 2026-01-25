@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_maps_app/core/bloc/settings_bloc.dart';
+import 'package:flutter_maps_app/core/client/cached_maps_client.dart';
+import 'package:flutter_maps_app/core/client/i_maps_client.dart';
 import 'package:flutter_maps_app/core/client/maps_client.dart';
 import 'package:flutter_maps_app/core/client/preferences.dart';
 import 'package:flutter_maps_app/features/home/presentation/view/map_view.dart';
@@ -31,8 +33,10 @@ class MapsApp extends StatelessWidget {
             RepositoryProvider(
               create: (_) => Preferences(preferences: snapshot.data!),
             ),
-            RepositoryProvider(
-              create: (context) => MapsClient(client: context.read<Client>()),
+            RepositoryProvider<IMapsClient>(
+              create: (context) => CachedMapsClient(
+                client: MapsClient(client: context.read<Client>()),
+              ),
             ),
           ],
           child: BlocProvider(

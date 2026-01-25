@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter_maps_app/core/client/i_maps_client.dart';
 import 'package:flutter_maps_app/core/error/exceptions.dart';
 import 'package:flutter_maps_app/core/model/request/directions/compute_routes_request.dart';
 import 'package:flutter_maps_app/core/model/request/places/search_place_request.dart';
@@ -8,12 +9,13 @@ import 'package:flutter_maps_app/core/model/response/directions/compute_routes_r
 import 'package:flutter_maps_app/core/model/response/places/place_search_result.dart';
 import 'package:http/http.dart';
 
-class MapsClient {
+class MapsClient implements IMapsClient {
   MapsClient({required this.client});
 
   final Client client;
   static const _mapsApiKey = String.fromEnvironment('GOOGLE_MAPS_API_KEY');
 
+  @override
   Future<List<PlaceSearchResult>> searchPlace({
     required SearchPlaceRequest request,
   }) async {
@@ -50,6 +52,7 @@ class MapsClient {
     }
   }
 
+  @override
   Future<DirectionInfo?> getDirectionsFromPositions({
     required ComputeRoutesRequest request,
   }) async {
@@ -92,6 +95,7 @@ class MapsClient {
     }
   }
 
+  @override
   Future<String?> getAddressFromPosition({required Position position}) async {
     try {
       final uri = Uri.https(

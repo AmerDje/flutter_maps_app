@@ -1,4 +1,14 @@
-part of '../view/map_view.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_maps_app/core/bloc/settings_bloc.dart';
+import 'package:flutter_maps_app/core/model/map_models.dart';
+import 'package:flutter_maps_app/features/home/presentation/bloc/map_bloc.dart';
+import 'package:flutter_maps_app/features/home/presentation/widgets/map_destination.dart';
+import 'package:flutter_maps_app/features/home/presentation/widgets/map_style_bottom_sheet.dart';
+import 'package:flutter_maps_app/features/home/presentation/widgets/route_info_card.dart';
+import 'package:flutter_maps_app/features/search_place/presentation/view/search_place_view.dart';
+import 'package:flutter_maps_app/l10n/app_localizations.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class MapWidget extends StatelessWidget {
   const MapWidget({
@@ -162,7 +172,7 @@ class MapWidget extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: .vertical(top: .circular(20)),
       ),
-      builder: (_) => const _MapStyleBottomSheet(),
+      builder: (_) => const MapStyleBottomSheet(),
     );
 
     if (result != null && context.mounted) {
