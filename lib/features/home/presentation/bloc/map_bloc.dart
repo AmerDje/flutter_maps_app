@@ -131,7 +131,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         polylineId: polylineId,
         points: pointList,
         color: event.polylineColor,
-        width: 5,
+        width: event.width,
       );
 
       emit(

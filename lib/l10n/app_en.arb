@@ -35,5 +35,9 @@
   "errorLocationPermanentlyDenied": "Location permissions are permanently denied.",
   "errorNetwork": "Network error. Please check your connection.",
   "errorApi": "API error. Please try again later.",
-  "errorUnknown": "An unknown error occurred."
+  "errorUnknown": "An unknown error occurred.",
+  "startNavigation": "Start Navigation",
+  "distance": "Distance",
+  "duration": "Duration",
+  "useMyCurrentLocation": "Use my current location"
 }

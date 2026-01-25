@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -5,17 +7,18 @@ import 'package:flutter_maps_app/core/bloc/settings_bloc.dart';
 import 'package:flutter_maps_app/core/client/maps_client.dart';
 import 'package:flutter_maps_app/core/model/map_models.dart';
 import 'package:flutter_maps_app/core/model/response/directions/compute_routes_response.dart';
+import 'package:flutter_maps_app/core/style/app_style.dart';
 import 'package:flutter_maps_app/core/utils/error_handler.dart';
 import 'package:flutter_maps_app/features/home/presentation/bloc/map_bloc.dart';
 import 'package:flutter_maps_app/features/search_place/presentation/view/search_place_view.dart';
 import 'package:flutter_maps_app/l10n/app_localizations.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-
-part '../widgets/map_widget.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 part '../widgets/map_destination.dart';
-
 part '../widgets/map_style_bottom_sheet.dart';
+part '../widgets/map_widget.dart';
+part '../widgets/route_info_card.dart';
 
 class MapPage extends StatelessWidget {
   const MapPage({super.key});
@@ -71,14 +74,7 @@ class _MapViewState extends State<MapView> {
                 child: BlocListener<MapBloc, MapState>(
                   listener: (_, mapState) {
                     if (mapState.errorMessage != null) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            translateError(context, mapState.errorMessage!),
-                          ),
-                          backgroundColor: Colors.red,
-                        ),
-                      );
+                      showErrorSnackBar(context, mapState.errorMessage!);
                     }
 
                     if (mapState.polylines.isNotEmpty && _isRouteActivated) {
@@ -94,6 +90,7 @@ class _MapViewState extends State<MapView> {
                     onGoToDestination: _goToDestination,
                     onCalculateRoute: _setRoutePolyline,
                     onClearMap: _clearMap,
+                    onStartNavigation: _launchExternalMap,
                   ),
                 ),
               );
@@ -170,7 +167,7 @@ class _MapViewState extends State<MapView> {
       SetPolylineEvent(
         origin: (lat: state.origin!.lat, lng: state.origin!.lng),
         destination: (lat: state.destination!.lat, lng: state.destination!.lng),
-        polylineColor: Colors.blue,
+        polylineColor: AppColors.primary,
         optionParams: (
           showTraffic: settingState.showTraffic,
           isTransport: settingState.showTransport,
@@ -195,5 +192,38 @@ class _MapViewState extends State<MapView> {
     _isRouteActivated = false;
     context.read<MapBloc>().add(const ClearMapEvent());
     _goToOrigin();
+  }
+
+  Future<void> _launchExternalMap() async {
+    final state = context.read<MapBloc>().state;
+    if (state.destination == null) return;
+
+    final lat = state.destination!.lat;
+    final lng = state.destination!.lng;
+
+    // 1. Try Google Maps Native Intent (Android)
+    final googleNavUri = Uri.parse('google.navigation:q=$lat,$lng&mode=d');
+
+    // 2. Apple Maps (iOS Native)
+    final appleMapsUri = Uri.parse('https://maps.apple.com/?daddr=$lat,$lng');
+
+    // 3. Google Maps Web Fallback (Works everywhere)
+    final googleWebUri = Uri.parse(
+      'https://www.google.com/maps/dir/?api=1&destination=$lat,$lng&travelmode=driving',
+    );
+
+    try {
+      if (Platform.isAndroid && await canLaunchUrl(googleNavUri)) {
+        await launchUrl(googleNavUri);
+      } else if (Platform.isIOS && await canLaunchUrl(appleMapsUri)) {
+        await launchUrl(appleMapsUri);
+      } else {
+        // If native apps aren't found, launch the web version in an external browser
+        await launchUrl(googleWebUri, mode: LaunchMode.externalApplication);
+      }
+    } catch (e) {
+      // Handle cases where no browser or map app is available
+      debugPrint('Could not launch map: $e');
+    }
   }
 }

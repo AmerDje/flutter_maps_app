@@ -23,6 +23,7 @@ dependencies:
   json_annotation: ^4.9.0
   shared_preferences: ^2.5.4
   stream_transform: ^2.1.1
+  url_launcher: ^6.3.2
   web: ^1.1.1
 
 

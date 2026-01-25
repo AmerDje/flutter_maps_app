@@ -49,15 +49,23 @@ class SetPolylineEvent extends MapEvent {
     required this.destination,
     required this.polylineColor,
     required this.optionParams,
+    this.width = 5,
   });
 
   final Position origin;
   final Position destination;
   final Color polylineColor;
   final ({bool showTraffic, bool isTransport}) optionParams;
+  final int width;
 
   @override
-  List<Object?> get props => [origin, destination, polylineColor, optionParams];
+  List<Object?> get props => [
+    origin,
+    destination,
+    polylineColor,
+    optionParams,
+    width,
+  ];
 }
 
 class ClearMapEvent extends MapEvent {

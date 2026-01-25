@@ -6,6 +6,7 @@ class MapWidget extends StatelessWidget {
     required this.onGoToDestination,
     required this.onCalculateRoute,
     required this.onClearMap,
+    required this.onStartNavigation,
     super.key,
   });
 
@@ -13,6 +14,7 @@ class MapWidget extends StatelessWidget {
   final VoidCallback onGoToDestination;
   final VoidCallback onCalculateRoute;
   final VoidCallback onClearMap;
+  final VoidCallback onStartNavigation;
 
   @override
   Widget build(BuildContext context) {
@@ -101,11 +103,17 @@ class MapWidget extends StatelessWidget {
           if (state.destination != null)
             Align(
               alignment: .bottomCenter,
-              child: MapDestination(
-                onClearMap: onClearMap,
-                onGoToDestination: onGoToDestination,
-                onCalculateRoute: onCalculateRoute,
-              ),
+              child: state.routeData != null
+                  ? RouteInfoCard(
+                      distance: state.routeData!.km,
+                      duration: state.routeData!.eta,
+                      onStartNavigation: onStartNavigation,
+                    )
+                  : MapDestination(
+                      onClearMap: onClearMap,
+                      onGoToDestination: onGoToDestination,
+                      onCalculateRoute: onCalculateRoute,
+                    ),
             ),
           if (state.isLoadingRoute)
             const ColoredBox(

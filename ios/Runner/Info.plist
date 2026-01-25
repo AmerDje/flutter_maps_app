@@ -61,5 +61,11 @@
 		<string>$(DART_DEFINES)</string>
 		<key>UIStatusBarHidden</key>
 		<false/>
+		<key>LSApplicationQueriesSchemes</key>
+		<array>
+			<string>google.navigation</string>
+			<string>https</string>
+			<string>http</string>
+		</array>
 	</dict>
 </plist>

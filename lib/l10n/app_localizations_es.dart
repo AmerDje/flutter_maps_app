@@ -110,4 +110,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get errorUnknown => 'Ocurrió un error desconocido.';
+
+  @override
+  String get startNavigation => 'Start Navigation';
+
+  @override
+  String get distance => 'Distance';
+
+  @override
+  String get duration => 'Duration';
+
+  @override
+  String get useMyCurrentLocation => 'Use my current location';
 }

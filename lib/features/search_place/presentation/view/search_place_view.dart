@@ -103,18 +103,19 @@ class SearchPlaceView extends HookWidget {
                 style: const TextStyle(fontSize: 16, fontWeight: .w500),
               ),
             ),
+            ListTile(
+              leading: const Icon(Icons.my_location, color: Color(0xFF4285F4)),
+              title: Text(
+                AppLocalizations.of(context)!.useMyCurrentLocation,
+                style: const TextStyle(color: Colors.white, fontWeight: .w500),
+              ),
+              onTap: () => _useCurrentLocation(context),
+            ),
             Expanded(
               child: BlocConsumer<SearchPlaceBloc, SearchPlaceState>(
                 listener: (_, state) {
                   if (state.errorMessage != null) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          translateError(context, state.errorMessage!),
-                        ),
-                        backgroundColor: Colors.red,
-                      ),
-                    );
+                    showErrorSnackBar(context, state.errorMessage!);
                   }
                 },
                 builder: (_, state) {
@@ -125,31 +126,40 @@ class SearchPlaceView extends HookWidget {
                   if (state.places.isNotEmpty) {
                     return ListView.builder(
                       itemCount: state.places.length,
-                      itemBuilder: (_, index) => ListTile(
-                        leading: Icon(
-                          index == 0 ? Icons.star : Icons.star_border,
-                          color: index == 0
-                              ? const Color(0xFF4285F4)
-                              : Colors.white54,
-                        ),
-                        title: Text(
-                          state.places[index].name,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: .w500,
+                      itemBuilder: (_, index) {
+                        final place = state.places[index];
+                        return ListTile(
+                          leading: Icon(
+                            index == 0 ? Icons.star : Icons.star_border,
+                            color: index == 0
+                                ? const Color(0xFF4285F4)
+                                : Colors.white54,
                           ),
-                        ),
-                        subtitle: Text(
-                          state.places[index].formattedAddress,
-                          style: const TextStyle(color: Colors.white54),
-                        ),
-                        trailing: const Icon(
-                          Icons.arrow_forward_ios,
-                          color: Colors.white24,
-                          size: 16,
-                        ),
-                        onTap: () => _selectPlace(context, state.places[index]),
-                      ),
+                          title: RichText(
+                            text: TextSpan(
+                              children: _highlightOccurrences(
+                                place.name,
+                                textController.text,
+                              ),
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: .w500,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ),
+                          subtitle: Text(
+                            place.formattedAddress,
+                            style: const TextStyle(color: Colors.white54),
+                          ),
+                          trailing: const Icon(
+                            Icons.arrow_forward_ios,
+                            color: Colors.white24,
+                            size: 16,
+                          ),
+                          onTap: () => _selectPlace(context, place),
+                        );
+                      },
                     );
                   }
 
@@ -199,5 +209,55 @@ class SearchPlaceView extends HookWidget {
         mapData.position.lng,
       ],
     );
+  }
+
+  void _useCurrentLocation(BuildContext context) {
+    _returnToMapScreen(
+      context,
+      DragMapData(
+        position: (lat: lat, lng: lng),
+        formattedAddress: AppLocalizations.of(
+          context,
+        )!.currentLocationMarkerTitle,
+      ),
+    );
+  }
+
+  List<TextSpan> _highlightOccurrences(String text, String query) {
+    if (query.isEmpty) return [TextSpan(text: text)];
+
+    final matches = query.toLowerCase();
+    final lowerText = text.toLowerCase();
+    final spans = <TextSpan>[];
+    var start = 0;
+    var indexOfHighlight = lowerText.indexOf(matches);
+
+    while (indexOfHighlight != -1) {
+      if (indexOfHighlight > start) {
+        spans.add(TextSpan(text: text.substring(start, indexOfHighlight)));
+      }
+
+      spans.add(
+        TextSpan(
+          text: text.substring(
+            indexOfHighlight,
+            indexOfHighlight + query.length,
+          ),
+          style: const TextStyle(
+            color: Color(0xFF4285F4),
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      );
+
+      start = indexOfHighlight + query.length;
+      indexOfHighlight = lowerText.indexOf(matches, start);
+    }
+
+    if (start < text.length) {
+      spans.add(TextSpan(text: text.substring(start)));
+    }
+
+    return spans;
   }
 }

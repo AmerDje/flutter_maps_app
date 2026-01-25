@@ -1,4 +1,5 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_maps_app/core/style/app_style.dart';
 import 'package:flutter_maps_app/l10n/app_localizations.dart';
 
 String translateError(BuildContext context, String errorKey) {
@@ -12,4 +13,22 @@ String translateError(BuildContext context, String errorKey) {
     'errorUnknown' => l10n.errorUnknown,
     _ => errorKey, // Return key if no translation found (or fallback)
   };
+}
+
+void showErrorSnackBar(BuildContext context, String errorKey) {
+  final message = translateError(context, errorKey);
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(
+          message,
+          style: const TextStyle(color: AppColors.textPrimary),
+        ),
+        backgroundColor: AppColors.error,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        margin: const EdgeInsets.all(16),
+      ),
+    );
 }
