@@ -124,6 +124,11 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         allEncodedPoints,
       );
 
+      // Snap the polyline to the exact marker locations
+      pointList
+        ..insert(0, LatLng(event.origin.lat, event.origin.lng))
+        ..add(LatLng(event.destination.lat, event.destination.lng));
+
       const polylineId = PolylineId('polyline');
       final updatedPolylines = Map<PolylineId, Polyline>.from(state.polylines);
 
