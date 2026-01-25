@@ -12,14 +12,20 @@ class MapDestination extends StatelessWidget {
   });
 
   final VoidCallback onClearMap;
-  final VoidCallback onGoToDestination;
-  final VoidCallback onCalculateRoute;
+  final VoidCallback? onGoToDestination;
+  final VoidCallback? onCalculateRoute;
 
   @override
   Widget build(BuildContext context) {
+    final isCurrentLocation = context.select<MapBloc, bool>(
+      (bloc) => bloc.state.isCurrentLocation,
+    );
+
     final currentAddress = context.select<MapBloc, String>(
-      (bloc) =>
-          bloc.state.address ?? AppLocalizations.of(context)!.selectedLocation,
+      (bloc) => isCurrentLocation
+          ? AppLocalizations.of(context)!.currentLocationMarkerTitle
+          : bloc.state.address ??
+                AppLocalizations.of(context)!.selectedLocation,
     );
 
     final buttonOptions = [
@@ -29,12 +35,13 @@ class MapDestination extends StatelessWidget {
         icon: Icons.place,
         text: AppLocalizations.of(context)!.viewAction,
       ),
-      (
-        function: onCalculateRoute,
-        backgroundColor: const Color(0xFF4285F4),
-        icon: Icons.directions_car,
-        text: AppLocalizations.of(context)!.routeAction,
-      ),
+      if (!isCurrentLocation)
+        (
+          function: onCalculateRoute,
+          backgroundColor: const Color(0xFF4285F4),
+          icon: Icons.directions_car,
+          text: AppLocalizations.of(context)!.routeAction,
+        ),
     ];
 
     return SafeArea(

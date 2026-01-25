@@ -94,8 +94,12 @@ class MapWidget extends StatelessWidget {
                               const Icon(Icons.search),
                               Expanded(
                                 child: Text(
-                                  state.address ??
-                                      'Search restaurants, gas stations, malls',
+                                  state.isCurrentLocation
+                                      ? AppLocalizations.of(
+                                          context,
+                                        )!.currentLocationMarkerTitle
+                                      : state.address ??
+                                            'Search restaurants, gas stations, malls',
                                   maxLines: 1,
                                   overflow: .ellipsis,
                                 ),
@@ -164,6 +168,8 @@ class MapWidget extends StatelessWidget {
     );
 
     if (result != null && context.mounted) {
+      final isCurrentLocation = (result.length > 3) ? result[3] as bool : false;
+
       context.read<MapBloc>().add(const ClearMapEvent());
       context.read<MapBloc>().add(
         SetDestinationMarkerEvent(
@@ -174,6 +180,7 @@ class MapWidget extends StatelessWidget {
           snippet: AppLocalizations.of(
             context,
           )!.destinationLocationMarkerSnippet,
+          isCurrentLocation: isCurrentLocation,
         ),
       );
       Future.delayed(const Duration(seconds: 1), onGoToDestination);

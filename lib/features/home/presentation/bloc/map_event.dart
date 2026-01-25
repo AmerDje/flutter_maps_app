@@ -31,6 +31,7 @@ class SetDestinationMarkerEvent extends MapEvent {
     required this.title,
     required this.snippet,
     this.address,
+    this.isCurrentLocation = false,
   });
 
   final double lat;
@@ -38,9 +39,17 @@ class SetDestinationMarkerEvent extends MapEvent {
   final String title;
   final String snippet;
   final String? address;
+  final bool isCurrentLocation;
 
   @override
-  List<Object?> get props => [lat, lng, address, title, snippet];
+  List<Object?> get props => [
+    lat,
+    lng,
+    address,
+    title,
+    snippet,
+    isCurrentLocation,
+  ];
 }
 
 class SetPolylineEvent extends MapEvent {

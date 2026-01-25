@@ -67,6 +67,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         markers: updatedMarkers,
         destination: (lat: event.lat, lng: event.lng),
         address: event.address,
+        isCurrentLocation: event.isCurrentLocation,
       ),
     );
   }
@@ -183,7 +184,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         clearRouteData: true,
         clearError: true,
         clearDestination: true,
-      ),
+      )..copyWith(isCurrentLocation: false),
     );
   }
 }

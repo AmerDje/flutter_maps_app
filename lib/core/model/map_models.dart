@@ -20,13 +20,18 @@ class RouteData extends Equatable {
 typedef PositionPoint = ({double lat, double lng});
 
 class DragMapData extends Equatable {
-  const DragMapData({required this.position, this.formattedAddress});
+  const DragMapData({
+    required this.position,
+    this.formattedAddress,
+    this.isCurrentLocation = false,
+  });
 
   final PositionPoint position;
   final String? formattedAddress;
+  final bool isCurrentLocation;
 
   @override
-  List<Object?> get props => [position, formattedAddress];
+  List<Object?> get props => [position, formattedAddress, isCurrentLocation];
 }
 
 extension MapModeX on MapMode {

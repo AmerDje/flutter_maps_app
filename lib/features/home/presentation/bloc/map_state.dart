@@ -12,6 +12,7 @@ class MapState extends Equatable {
     this.origin,
     this.destination,
     this.address,
+    this.isCurrentLocation = false,
   });
 
   factory MapState.initial() => const MapState();
@@ -24,6 +25,7 @@ class MapState extends Equatable {
   final Position? origin;
   final Position? destination;
   final String? address;
+  final bool isCurrentLocation;
 
   MapState copyWith({
     Map<MarkerId, Marker>? markers,
@@ -34,6 +36,7 @@ class MapState extends Equatable {
     Position? origin,
     Position? destination,
     String? address,
+    bool? isCurrentLocation,
     bool clearRouteData = false,
     bool clearError = false,
     bool clearDestination = false,
@@ -47,6 +50,7 @@ class MapState extends Equatable {
       origin: origin ?? this.origin,
       destination: clearDestination ? null : (destination ?? this.destination),
       address: clearDestination ? null : (address ?? this.address),
+      isCurrentLocation: isCurrentLocation ?? this.isCurrentLocation,
     );
   }
 
@@ -60,5 +64,6 @@ class MapState extends Equatable {
     origin,
     destination,
     address,
+    isCurrentLocation,
   ];
 }

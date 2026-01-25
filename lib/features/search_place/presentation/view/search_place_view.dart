@@ -207,6 +207,8 @@ class SearchPlaceView extends HookWidget {
         mapData.formattedAddress,
         mapData.position.lat,
         mapData.position.lng,
+        // added isCurrentLocation to pass it to the map screen
+        mapData.isCurrentLocation,
       ],
     );
   }
@@ -219,6 +221,7 @@ class SearchPlaceView extends HookWidget {
         formattedAddress: AppLocalizations.of(
           context,
         )!.currentLocationMarkerTitle,
+        isCurrentLocation: true,
       ),
     );
   }
