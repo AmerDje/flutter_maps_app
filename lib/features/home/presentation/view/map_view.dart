@@ -53,6 +53,13 @@ class _MapViewState extends State<MapView> {
   }
 
   @override
+  void dispose() {
+    _googleMapController?.dispose();
+    _googleMapController = null;
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return BlocListener<SettingsBloc, SettingsState>(
       listenWhen: (_, current) => current.position != null,

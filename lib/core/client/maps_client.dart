@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_maps_app/core/error/exceptions.dart';
@@ -18,15 +19,17 @@ class MapsClient {
   }) async {
     try {
       final placesList = ['displayName', 'formattedAddress', 'location'];
-      final response = await client.post(
-        Uri.https('places.googleapis.com', '/v1/places:searchText'),
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Goog-Api-Key': _mapsApiKey,
-          'X-Goog-FieldMask': placesList.map((e) => 'places.$e').join(','),
-        },
-        body: json.encode(request.toJson()),
-      );
+      final response = await client
+          .post(
+            Uri.https('places.googleapis.com', '/v1/places:searchText'),
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Goog-Api-Key': _mapsApiKey,
+              'X-Goog-FieldMask': placesList.map((e) => 'places.$e').join(','),
+            },
+            body: json.encode(request.toJson()),
+          )
+          .timeout(const Duration(seconds: 10));
 
       if (response.statusCode != 200) {
         throw ApiException('Failed to search places', response.statusCode);
@@ -40,6 +43,8 @@ class MapsClient {
       ];
     } on ApiException {
       rethrow;
+    } on TimeoutException {
+      throw const NetworkException('Request timed out');
     } catch (e) {
       throw NetworkException(e.toString());
     }
@@ -57,15 +62,17 @@ class MapsClient {
         'legs.steps.polyline',
       ];
 
-      final response = await client.post(
-        Uri.https('routes.googleapis.com', '/directions/v2:computeRoutes'),
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Goog-Api-Key': _mapsApiKey,
-          'X-Goog-FieldMask': routesList.map((e) => 'routes.$e').join(','),
-        },
-        body: json.encode(request.toJson()),
-      );
+      final response = await client
+          .post(
+            Uri.https('routes.googleapis.com', '/directions/v2:computeRoutes'),
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Goog-Api-Key': _mapsApiKey,
+              'X-Goog-FieldMask': routesList.map((e) => 'routes.$e').join(','),
+            },
+            body: json.encode(request.toJson()),
+          )
+          .timeout(const Duration(seconds: 10));
 
       if (response.statusCode != 200) {
         throw ApiException('Failed to fetch directions', response.statusCode);
@@ -78,6 +85,8 @@ class MapsClient {
       return routesResponse.routes.first.toDirectionInfo();
     } on ApiException {
       rethrow;
+    } on TimeoutException {
+      throw const NetworkException('Request timed out');
     } catch (e) {
       throw NetworkException(e.toString());
     }
@@ -91,7 +100,9 @@ class MapsClient {
         {'latlng': '${position.lat},${position.lng}', 'key': _mapsApiKey},
       );
 
-      final response = await client.get(uri);
+      final response = await client
+          .get(uri)
+          .timeout(const Duration(seconds: 10));
       if (response.statusCode != 200) {
         throw ApiException('Failed to fetch address', response.statusCode);
       }
@@ -108,6 +119,8 @@ class MapsClient {
       return firstResult['formatted_address'] as String?;
     } on ApiException {
       rethrow;
+    } on TimeoutException {
+      throw const NetworkException('Request timed out');
     } catch (e) {
       throw NetworkException(e.toString());
     }

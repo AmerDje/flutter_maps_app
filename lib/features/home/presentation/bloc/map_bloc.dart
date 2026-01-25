@@ -34,6 +34,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         title: event.title,
         snippet: event.snippet,
       ),
+      icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
     );
 
     emit(
@@ -58,6 +59,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         title: event.title,
         snippet: event.snippet,
       ),
+      icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
     );
 
     emit(
