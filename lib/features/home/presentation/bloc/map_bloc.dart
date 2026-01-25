@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_maps_app/core/client/maps_client.dart';
 import 'package:flutter_maps_app/core/error/exceptions.dart';
 import 'package:flutter_maps_app/core/model/map_models.dart';
@@ -114,10 +115,14 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         return;
       }
 
-      final pointList = <LatLng>[];
-      for (final step in direction.steps) {
-        _decodePolyLine(step.points).forEach(pointList.add);
-      }
+      // 1. Prepare all strings first
+      final allEncodedPoints = direction.steps.map((s) => s.points).toList();
+
+      // 2. Decode them all in ONE background isolate call
+      final List<LatLng> pointList = await compute(
+        _decodeAllPolylines,
+        allEncodedPoints,
+      );
 
       const polylineId = PolylineId('polyline');
       final updatedPolylines = Map<PolylineId, Polyline>.from(state.polylines);
@@ -175,44 +180,53 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       ),
     );
   }
+}
 
-  List<LatLng> _decodePolyLine(String encoded) {
-    final poly = <LatLng>[];
-    final len = encoded.length;
-
-    var index = 0;
-    var lat = 0;
-    var lng = 0;
-
-    while (index < len) {
-      int b;
-      var shift = 0;
-      var result = 0;
-
-      do {
-        b = encoded.codeUnitAt(index++) - 63;
-        result |= (b & 0x1f) << shift;
-        shift += 5;
-      } while (b >= 0x20);
-
-      final dLat = (result & 1) != 0 ? ~(result >> 1) : (result >> 1);
-      lat += dLat;
-      shift = 0;
-      result = 0;
-
-      do {
-        b = encoded.codeUnitAt(index++) - 63;
-        result |= (b & 0x1f) << shift;
-        shift += 5;
-      } while (b >= 0x20);
-
-      final dLng = (result & 1) != 0 ? ~(result >> 1) : (result >> 1);
-      lng += dLng;
-
-      final p = LatLng(lat.toDouble() / 1E5, lng.toDouble() / 1E5);
-      poly.add(p);
-    }
-
-    return poly;
+// This runs entirely in the background isolate
+List<LatLng> _decodeAllPolylines(List<String> encodedStrings) {
+  final List<LatLng> totalPoints = [];
+  for (final encoded in encodedStrings) {
+    totalPoints.addAll(_decodePolyLine(encoded));
   }
+  return totalPoints;
+}
+
+List<LatLng> _decodePolyLine(String encoded) {
+  final poly = <LatLng>[];
+  final len = encoded.length;
+
+  var index = 0;
+  var lat = 0;
+  var lng = 0;
+
+  while (index < len) {
+    int b;
+    var shift = 0;
+    var result = 0;
+
+    do {
+      b = encoded.codeUnitAt(index++) - 63;
+      result |= (b & 0x1f) << shift;
+      shift += 5;
+    } while (b >= 0x20);
+
+    final dLat = (result & 1) != 0 ? ~(result >> 1) : (result >> 1);
+    lat += dLat;
+    shift = 0;
+    result = 0;
+
+    do {
+      b = encoded.codeUnitAt(index++) - 63;
+      result |= (b & 0x1f) << shift;
+      shift += 5;
+    } while (b >= 0x20);
+
+    final dLng = (result & 1) != 0 ? ~(result >> 1) : (result >> 1);
+    lng += dLng;
+
+    final p = LatLng(lat.toDouble() / 1E5, lng.toDouble() / 1E5);
+    poly.add(p);
+  }
+
+  return poly;
 }
