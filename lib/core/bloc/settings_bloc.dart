@@ -2,6 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_maps_app/core/client/preferences.dart';
+import 'package:flutter_maps_app/core/error/exceptions.dart';
 import 'package:flutter_maps_app/core/model/map_models.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -46,11 +47,18 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
           errorMessage: error.toString(),
         ),
       );
-    } on Exception catch (error) {
+    } on LocationException catch (error) {
       emit(
         state.copyWith(
           isLoadingPosition: false,
-          errorMessage: error.toString(),
+          errorMessage: error.message,
+        ),
+      );
+    } catch (_) {
+      emit(
+        state.copyWith(
+          isLoadingPosition: false,
+          errorMessage: 'errorUnknown',
         ),
       );
     }
@@ -132,18 +140,20 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
 
   Future<void> _setupPermissions() async {
     final serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) throw Exception('Location services are disabled.');
+    if (!serviceEnabled) {
+      throw const LocationException('errorLocationDisabled');
+    }
 
     var permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
-        throw Exception('Location permissions are denied');
+        throw const LocationException('errorLocationDenied');
       }
     }
 
     if (permission == LocationPermission.deniedForever) {
-      throw Exception('Location permissions are permanently denied.');
+      throw const LocationException('errorLocationPermanentlyDenied');
     }
   }
 }

@@ -29,5 +29,11 @@
   "currentLocationMarkerTitle": "Current location",
   "currentLocationMarkerSnippet": "Current place",
   "destinationLocationMarkerTitle": "Destination location",
-  "destinationLocationMarkerSnippet": "Destination place"
+  "destinationLocationMarkerSnippet": "Destination place",
+  "errorLocationDisabled": "Location services are disabled.",
+  "errorLocationDenied": "Location permissions are denied.",
+  "errorLocationPermanentlyDenied": "Location permissions are permanently denied.",
+  "errorNetwork": "Network error. Please check your connection.",
+  "errorApi": "API error. Please try again later.",
+  "errorUnknown": "An unknown error occurred."
 }

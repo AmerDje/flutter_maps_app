@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_maps_app/core/client/maps_client.dart';
 import 'package:flutter_maps_app/core/model/map_models.dart';
 import 'package:flutter_maps_app/core/model/response/places/place_search_result.dart';
+import 'package:flutter_maps_app/core/utils/error_handler.dart';
 import 'package:flutter_maps_app/features/drag_map/presentation/view/drag_map_view.dart';
 import 'package:flutter_maps_app/features/search_place/presentation/bloc/search_place_bloc.dart';
 import 'package:flutter_maps_app/l10n/app_localizations.dart';
@@ -108,7 +109,9 @@ class SearchPlaceView extends HookWidget {
                   if (state.errorMessage != null) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(state.errorMessage!),
+                        content: Text(
+                          translateError(context, state.errorMessage!),
+                        ),
                         backgroundColor: Colors.red,
                       ),
                     );

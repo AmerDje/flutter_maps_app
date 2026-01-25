@@ -5,6 +5,7 @@ import 'package:flutter_maps_app/core/bloc/settings_bloc.dart';
 import 'package:flutter_maps_app/core/client/maps_client.dart';
 import 'package:flutter_maps_app/core/model/map_models.dart';
 import 'package:flutter_maps_app/core/model/response/directions/compute_routes_response.dart';
+import 'package:flutter_maps_app/core/utils/error_handler.dart';
 import 'package:flutter_maps_app/features/home/presentation/bloc/map_bloc.dart';
 import 'package:flutter_maps_app/features/search_place/presentation/view/search_place_view.dart';
 import 'package:flutter_maps_app/l10n/app_localizations.dart';
@@ -72,7 +73,9 @@ class _MapViewState extends State<MapView> {
                     if (mapState.errorMessage != null) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text(mapState.errorMessage!),
+                          content: Text(
+                            translateError(context, mapState.errorMessage!),
+                          ),
                           backgroundColor: Colors.red,
                         ),
                       );
@@ -99,7 +102,7 @@ class _MapViewState extends State<MapView> {
                 size: Size(size.width, size.height),
                 child: Center(
                   child: Text(
-                    state.errorMessage!,
+                    translateError(context, state.errorMessage!),
                     style: const TextStyle(fontSize: 25, color: Colors.red),
                   ),
                 ),

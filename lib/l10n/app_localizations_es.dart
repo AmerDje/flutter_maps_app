@@ -89,4 +89,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get destinationLocationMarkerSnippet => 'Lugar de destino';
+
+  @override
+  String get errorLocationDisabled =>
+      'Los servicios de ubicación están deshabilitados.';
+
+  @override
+  String get errorLocationDenied =>
+      'Los permisos de ubicación fueron denegados.';
+
+  @override
+  String get errorLocationPermanentlyDenied =>
+      'Los permisos de ubicación están denegados permanentemente.';
+
+  @override
+  String get errorNetwork => 'Error de red. Por favor, revisa tu conexión.';
+
+  @override
+  String get errorApi => 'Error de API. Por favor, intenta de nuevo.';
+
+  @override
+  String get errorUnknown => 'Ocurrió un error desconocido.';
 }

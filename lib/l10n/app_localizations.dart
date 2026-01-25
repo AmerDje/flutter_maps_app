@@ -259,6 +259,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Destination place'**
   String get destinationLocationMarkerSnippet;
+
+  /// No description provided for @errorLocationDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Location services are disabled.'**
+  String get errorLocationDisabled;
+
+  /// No description provided for @errorLocationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permissions are denied.'**
+  String get errorLocationDenied;
+
+  /// No description provided for @errorLocationPermanentlyDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permissions are permanently denied.'**
+  String get errorLocationPermanentlyDenied;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network error. Please check your connection.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorApi.
+  ///
+  /// In en, this message translates to:
+  /// **'API error. Please try again later.'**
+  String get errorApi;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'An unknown error occurred.'**
+  String get errorUnknown;
 }
 
 class _AppLocalizationsDelegate

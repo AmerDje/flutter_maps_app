@@ -26,5 +26,11 @@
   "currentLocationMarkerTitle": "Ubicación actual",
   "currentLocationMarkerSnippet": "Lugar actual",
   "destinationLocationMarkerTitle": "Ubicación de destino",
-  "destinationLocationMarkerSnippet": "Lugar de destino"
+  "destinationLocationMarkerSnippet": "Lugar de destino",
+  "errorLocationDisabled": "Los servicios de ubicación están deshabilitados.",
+  "errorLocationDenied": "Los permisos de ubicación fueron denegados.",
+  "errorLocationPermanentlyDenied": "Los permisos de ubicación están denegados permanentemente.",
+  "errorNetwork": "Error de red. Por favor, revisa tu conexión.",
+  "errorApi": "Error de API. Por favor, intenta de nuevo.",
+  "errorUnknown": "Ocurrió un error desconocido."
 }

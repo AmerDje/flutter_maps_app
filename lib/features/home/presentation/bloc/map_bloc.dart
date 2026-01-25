@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_maps_app/core/client/maps_client.dart';
+import 'package:flutter_maps_app/core/error/exceptions.dart';
 import 'package:flutter_maps_app/core/model/map_models.dart';
 import 'package:flutter_maps_app/core/model/request/directions/compute_routes_request.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -140,11 +141,25 @@ class MapBloc extends Bloc<MapEvent, MapState> {
           clearError: true,
         ),
       );
-    } catch (error) {
+    } on NetworkException catch (_) {
       emit(
         state.copyWith(
           isLoadingRoute: false,
-          errorMessage: 'Failed to load route: $error',
+          errorMessage: 'errorNetwork',
+        ),
+      );
+    } on ApiException catch (_) {
+      emit(
+        state.copyWith(
+          isLoadingRoute: false,
+          errorMessage: 'errorApi',
+        ),
+      );
+    } catch (_) {
+      emit(
+        state.copyWith(
+          isLoadingRoute: false,
+          errorMessage: 'errorUnknown',
         ),
       );
     }

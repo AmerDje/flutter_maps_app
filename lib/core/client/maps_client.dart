@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter_maps_app/core/error/exceptions.dart';
 import 'package:flutter_maps_app/core/model/request/directions/compute_routes_request.dart';
 import 'package:flutter_maps_app/core/model/request/places/search_place_request.dart';
 import 'package:flutter_maps_app/core/model/response/directions/compute_routes_response.dart';
@@ -27,7 +28,9 @@ class MapsClient {
         body: json.encode(request.toJson()),
       );
 
-      if (response.statusCode != 200) return [];
+      if (response.statusCode != 200) {
+        throw ApiException('Failed to search places', response.statusCode);
+      }
       final data = json.decode(response.body) as Map<String, dynamic>;
 
       final places = data['places'] as List<dynamic>?;
@@ -35,8 +38,10 @@ class MapsClient {
         for (final item in places ?? [])
           PlaceSearchResult.fromJson(item as Map<String, dynamic>),
       ];
-    } on Exception catch (_) {
-      return [];
+    } on ApiException {
+      rethrow;
+    } catch (e) {
+      throw NetworkException(e.toString());
     }
   }
 
@@ -62,15 +67,19 @@ class MapsClient {
         body: json.encode(request.toJson()),
       );
 
-      if (response.statusCode != 200) return null;
+      if (response.statusCode != 200) {
+        throw ApiException('Failed to fetch directions', response.statusCode);
+      }
 
       final data = json.decode(response.body) as Map<String, dynamic>;
       final routesResponse = ComputeRoutesResponse.fromJson(data);
 
       if (routesResponse.routes.isEmpty) return null;
       return routesResponse.routes.first.toDirectionInfo();
-    } on Exception catch (_) {
-      return null;
+    } on ApiException {
+      rethrow;
+    } catch (e) {
+      throw NetworkException(e.toString());
     }
   }
 
@@ -83,18 +92,24 @@ class MapsClient {
       );
 
       final response = await client.get(uri);
-      if (response.statusCode != 200) return null;
+      if (response.statusCode != 200) {
+        throw ApiException('Failed to fetch address', response.statusCode);
+      }
 
       final data = json.decode(response.body) as Map<String, dynamic>;
-      if ((data['status'] as String) != 'OK') return null;
+      if ((data['status'] as String) != 'OK') {
+        throw ApiException('Geocoding API error: ${data['status']}');
+      }
 
       final results = data['results'] as List<dynamic>;
       if (results.isEmpty) return null;
 
       final firstResult = results.first as Map<String, dynamic>;
       return firstResult['formatted_address'] as String?;
-    } on Exception catch (_) {
-      return null;
+    } on ApiException {
+      rethrow;
+    } catch (e) {
+      throw NetworkException(e.toString());
     }
   }
 }
