@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_maps_app/core/bloc/locale_bloc.dart';
 import 'package:flutter_maps_app/core/bloc/settings_bloc.dart';
 import 'package:flutter_maps_app/core/model/map_models.dart';
 import 'package:flutter_maps_app/features/home/presentation/bloc/map_bloc.dart';
@@ -60,6 +61,22 @@ class MapWidget extends StatelessWidget {
                   child: Row(
                     spacing: 12,
                     children: <Widget>[
+                      GestureDetector(
+                        onTap: () => _showLanguageMenu(context),
+                        child: SizedBox.square(
+                          dimension: 48,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              borderRadius: .circular(16),
+                              color: const Color(0xFF4285F4),
+                            ),
+                            child: const Icon(
+                              Icons.language,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
                       Expanded(
                         child: ElevatedButton(
                           onPressed: () => _goToSearch(context),
@@ -181,6 +198,35 @@ class MapWidget extends StatelessWidget {
       context.read<SettingsBloc>().add(ChangeMapModeEvent(mapMode));
       context.read<SettingsBloc>().add(ToggleTrafficEvent(show: traffic));
       context.read<SettingsBloc>().add(ToggleTransportEvent(show: transport));
+    }
+  }
+
+  Future<void> _showLanguageMenu(BuildContext context) async {
+    final result = await showMenu<String>(
+      context: context,
+      position: const RelativeRect.fromLTRB(16, 75, 100, 100),
+      color: const Color(0xFF2C2C2C),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      items: [
+        PopupMenuItem(
+          value: 'en',
+          child: Text(
+            AppLocalizations.of(context)!.languageEnglish,
+            style: const TextStyle(color: Colors.white),
+          ),
+        ),
+        PopupMenuItem(
+          value: 'es',
+          child: Text(
+            AppLocalizations.of(context)!.languageSpanish,
+            style: const TextStyle(color: Colors.white),
+          ),
+        ),
+      ],
+    );
+
+    if (result != null && context.mounted) {
+      context.read<LocaleBloc>().add(ChangeLocaleEvent(result));
     }
   }
 }

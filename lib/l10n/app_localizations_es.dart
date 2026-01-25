@@ -43,6 +43,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get publicTransportOption => 'Transporte público';
 
   @override
+  String get languageOption => 'Idioma';
+
+  @override
+  String get languageEnglish => 'Inglés';
+
+  @override
+  String get languageSpanish => 'Español';
+
+  @override
   String get applyChanges => 'Aplicar Cambios';
 
   @override
@@ -112,14 +121,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get errorUnknown => 'Ocurrió un error desconocido.';
 
   @override
-  String get startNavigation => 'Start Navigation';
+  String get startNavigation => 'Iniciar Navegación';
 
   @override
-  String get distance => 'Distance';
+  String get distance => 'Distancia';
 
   @override
-  String get duration => 'Duration';
+  String get duration => 'Duración';
 
   @override
-  String get useMyCurrentLocation => 'Use my current location';
+  String get useMyCurrentLocation => 'Usar mi ubicación actual';
 }

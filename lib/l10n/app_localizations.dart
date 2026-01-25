@@ -164,6 +164,24 @@ abstract class AppLocalizations {
   /// **'Public Transport'**
   String get publicTransportOption;
 
+  /// No description provided for @languageOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageOption;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageSpanish.
+  ///
+  /// In en, this message translates to:
+  /// **'Spanish'**
+  String get languageSpanish;
+
   /// No description provided for @applyChanges.
   ///
   /// In en, this message translates to:

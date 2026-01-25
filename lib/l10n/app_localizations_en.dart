@@ -42,6 +42,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publicTransportOption => 'Public Transport';
 
   @override
+  String get languageOption => 'Language';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageSpanish => 'Spanish';
+
+  @override
   String get applyChanges => 'Apply Changes';
 
   @override

@@ -10,4 +10,10 @@ class Preferences {
   Future<void> saveMapMode(String mapMode) async {
     await preferences.setString('mapMode', mapMode);
   }
+
+  String? getLocale() => preferences.getString('locale');
+
+  Future<void> saveLocale(String locale) async {
+    await preferences.setString('locale', locale);
+  }
 }

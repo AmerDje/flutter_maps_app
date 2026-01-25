@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+
+import 'package:flutter_maps_app/core/bloc/locale_bloc.dart';
 import 'package:flutter_maps_app/core/bloc/settings_bloc.dart';
 import 'package:flutter_maps_app/core/client/cached_maps_client.dart';
 import 'package:flutter_maps_app/core/client/i_maps_client.dart';
@@ -39,25 +41,41 @@ class MapsApp extends StatelessWidget {
               ),
             ),
           ],
-          child: BlocProvider(
-            create: (context) => SettingsBloc(
-              preferences: context.read<Preferences>(),
-            ),
-            child: MaterialApp(
-              theme: ThemeData(primarySwatch: Colors.blue),
-              localizationsDelegates: const [
-                AppLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-              ],
-              supportedLocales: const [
-                Locale('en'),
-                Locale('es'),
-              ],
-              onGenerateTitle: (context) =>
-                  AppLocalizations.of(context)!.appTitle,
-              home: const MapPage(),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) => SettingsBloc(
+                  preferences: context.read<Preferences>(),
+                ),
+              ),
+              BlocProvider(
+                create: (context) => LocaleBloc(
+                  preferences: context.read<Preferences>(),
+                )..add(const InitLocaleEvent()),
+              ),
+            ],
+            child: BlocBuilder<LocaleBloc, LocaleState>(
+              buildWhen: (previous, current) =>
+                  previous.locale != current.locale,
+              builder: (context, state) {
+                return MaterialApp(
+                  theme: ThemeData(primarySwatch: Colors.blue),
+                  locale: state.locale,
+                  localizationsDelegates: const [
+                    AppLocalizations.delegate,
+                    GlobalMaterialLocalizations.delegate,
+                    GlobalWidgetsLocalizations.delegate,
+                    GlobalCupertinoLocalizations.delegate,
+                  ],
+                  supportedLocales: const [
+                    Locale('en'),
+                    Locale('es'),
+                  ],
+                  onGenerateTitle: (context) =>
+                      AppLocalizations.of(context)!.appTitle,
+                  home: const MapPage(),
+                );
+              },
             ),
           ),
         );

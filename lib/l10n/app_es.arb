@@ -11,6 +11,9 @@
   "mapStyleSubtitle": "Selecciona una apariencia para tu navegación.",
   "trafficOption": "Tráfico",
   "publicTransportOption": "Transporte público",
+  "languageOption": "Idioma",
+  "languageEnglish": "Inglés",
+  "languageSpanish": "Español",
   "applyChanges": "Aplicar Cambios",
   "selectedLocation": "Ubicación seleccionada",
   "viewAction": "Ver",
@@ -32,5 +35,9 @@
   "errorLocationPermanentlyDenied": "Los permisos de ubicación están denegados permanentemente.",
   "errorNetwork": "Error de red. Por favor, revisa tu conexión.",
   "errorApi": "Error de API. Por favor, intenta de nuevo.",
-  "errorUnknown": "Ocurrió un error desconocido."
+  "errorUnknown": "Ocurrió un error desconocido.",
+  "startNavigation": "Iniciar Navegación",
+  "distance": "Distancia",
+  "duration": "Duración",
+  "useMyCurrentLocation": "Usar mi ubicación actual"
 }
