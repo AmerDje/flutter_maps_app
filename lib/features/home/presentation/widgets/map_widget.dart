@@ -135,6 +135,10 @@ class MapWidget extends StatelessWidget {
           lat: result[1] as double,
           lng: result[2] as double,
           address: result[0] as String?,
+          title: AppLocalizations.of(context)!.destinationLocationMarkerTitle,
+          snippet: AppLocalizations.of(
+            context,
+          )!.destinationLocationMarkerSnippet,
         ),
       );
       Future.delayed(const Duration(seconds: 1), onGoToDestination);

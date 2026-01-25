@@ -37,9 +37,9 @@ class _AddressSection extends StatelessWidget {
                       spacing: 4,
                       crossAxisAlignment: .start,
                       children: <Widget>[
-                        const Text(
-                          'UBICACIÓN SELECCIONADA',
-                          style: TextStyle(
+                        Text(
+                          AppLocalizations.of(context)!.selectedLocationTitle,
+                          style: const TextStyle(
                             color: Color(0xFF4285F4),
                             fontSize: 12,
                             letterSpacing: .5,
@@ -62,7 +62,7 @@ class _AddressSection extends StatelessWidget {
                         else
                           Text(
                             state.dragMapData?.formattedAddress ??
-                                'Seleccionando ubicación...',
+                                AppLocalizations.of(context)!.selectingLocation,
                             maxLines: 2,
                             overflow: .ellipsis,
                             style: const TextStyle(
@@ -103,9 +103,9 @@ class _AddressSection extends StatelessWidget {
                       ),
                     ),
                     icon: const Icon(Icons.check_circle, size: 22),
-                    label: const Text(
-                      'Confirmar ubicación',
-                      style: TextStyle(fontSize: 16, fontWeight: .w500),
+                    label: Text(
+                      AppLocalizations.of(context)!.confirmLocation,
+                      style: const TextStyle(fontSize: 16, fontWeight: .w500),
                     ),
                   ),
                 ),

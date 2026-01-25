@@ -3,5 +3,31 @@
   "appTitle": "Flutter Maps App",
   "@appTitle": {
     "description": "The title of the application"
-  }
+  },
+  "searchAddressTitle": "Search Address",
+  "searchAddressHint": "Search address or place...",
+  "selectLocationOnMap": "Select location on map",
+  "selectedLocationTitle": "SELECTED LOCATION",
+  "selectingLocation": "Selecting location...",
+  "confirmLocation": "Confirm Location",
+  "mapStyleTitle": "Map Style",
+  "mapStyleSubtitle": "Select an appearance for your navigation.",
+  "trafficOption": "Traffic",
+  "publicTransportOption": "Public Transport",
+  "applyChanges": "Apply Changes",
+  "selectedLocation": "Selected Location",
+  "viewAction": "View",
+  "routeAction": "Route",
+  "destinationTitle": "Destination",
+  "clearDestinationTooltip": "Clear destination",
+  "currentLocationTooltip": "Current location",
+  "styleDefault": "Default",
+  "styleNight": "Night",
+  "styleNightBlue": "Night Blue",
+  "styleUber": "Uber",
+  "stylePersonal": "Personal",
+  "currentLocationMarkerTitle": "Current location",
+  "currentLocationMarkerSnippet": "Current place",
+  "destinationLocationMarkerTitle": "Destination location",
+  "destinationLocationMarkerSnippet": "Destination place"
 }

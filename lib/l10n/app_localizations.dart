@@ -103,6 +103,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Flutter Maps App'**
   String get appTitle;
+
+  /// No description provided for @searchAddressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Address'**
+  String get searchAddressTitle;
+
+  /// No description provided for @searchAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search address or place...'**
+  String get searchAddressHint;
+
+  /// No description provided for @selectLocationOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Select location on map'**
+  String get selectLocationOnMap;
+
+  /// No description provided for @selectedLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SELECTED LOCATION'**
+  String get selectedLocationTitle;
+
+  /// No description provided for @selectingLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Selecting location...'**
+  String get selectingLocation;
+
+  /// No description provided for @confirmLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Location'**
+  String get confirmLocation;
+
+  /// No description provided for @mapStyleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Map Style'**
+  String get mapStyleTitle;
+
+  /// No description provided for @mapStyleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an appearance for your navigation.'**
+  String get mapStyleSubtitle;
+
+  /// No description provided for @trafficOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic'**
+  String get trafficOption;
+
+  /// No description provided for @publicTransportOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Public Transport'**
+  String get publicTransportOption;
+
+  /// No description provided for @applyChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Changes'**
+  String get applyChanges;
+
+  /// No description provided for @selectedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected Location'**
+  String get selectedLocation;
+
+  /// No description provided for @viewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get viewAction;
+
+  /// No description provided for @routeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get routeAction;
+
+  /// No description provided for @destinationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get destinationTitle;
+
+  /// No description provided for @clearDestinationTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear destination'**
+  String get clearDestinationTooltip;
+
+  /// No description provided for @currentLocationTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Current location'**
+  String get currentLocationTooltip;
+
+  /// No description provided for @styleDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get styleDefault;
+
+  /// No description provided for @styleNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get styleNight;
+
+  /// No description provided for @styleNightBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Night Blue'**
+  String get styleNightBlue;
+
+  /// No description provided for @styleUber.
+  ///
+  /// In en, this message translates to:
+  /// **'Uber'**
+  String get styleUber;
+
+  /// No description provided for @stylePersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get stylePersonal;
+
+  /// No description provided for @currentLocationMarkerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Current location'**
+  String get currentLocationMarkerTitle;
+
+  /// No description provided for @currentLocationMarkerSnippet.
+  ///
+  /// In en, this message translates to:
+  /// **'Current place'**
+  String get currentLocationMarkerSnippet;
+
+  /// No description provided for @destinationLocationMarkerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination location'**
+  String get destinationLocationMarkerTitle;
+
+  /// No description provided for @destinationLocationMarkerSnippet.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination place'**
+  String get destinationLocationMarkerSnippet;
 }
 
 class _AppLocalizationsDelegate

@@ -8,28 +8,39 @@ abstract class MapEvent extends Equatable {
 }
 
 class SetOriginMarkerEvent extends MapEvent {
-  const SetOriginMarkerEvent({required this.lat, required this.lng});
+  const SetOriginMarkerEvent({
+    required this.lat,
+    required this.lng,
+    required this.title,
+    required this.snippet,
+  });
 
   final double lat;
   final double lng;
+  final String title;
+  final String snippet;
 
   @override
-  List<Object?> get props => [lat, lng];
+  List<Object?> get props => [lat, lng, title, snippet];
 }
 
 class SetDestinationMarkerEvent extends MapEvent {
   const SetDestinationMarkerEvent({
     required this.lat,
     required this.lng,
+    required this.title,
+    required this.snippet,
     this.address,
   });
 
   final double lat;
   final double lng;
+  final String title;
+  final String snippet;
   final String? address;
 
   @override
-  List<Object?> get props => [lat, lng, address];
+  List<Object?> get props => [lat, lng, address, title, snippet];
 }
 
 class SetPolylineEvent extends MapEvent {

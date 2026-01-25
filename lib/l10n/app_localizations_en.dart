@@ -10,4 +10,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appTitle => 'Flutter Maps App';
+
+  @override
+  String get searchAddressTitle => 'Search Address';
+
+  @override
+  String get searchAddressHint => 'Search address or place...';
+
+  @override
+  String get selectLocationOnMap => 'Select location on map';
+
+  @override
+  String get selectedLocationTitle => 'SELECTED LOCATION';
+
+  @override
+  String get selectingLocation => 'Selecting location...';
+
+  @override
+  String get confirmLocation => 'Confirm Location';
+
+  @override
+  String get mapStyleTitle => 'Map Style';
+
+  @override
+  String get mapStyleSubtitle => 'Select an appearance for your navigation.';
+
+  @override
+  String get trafficOption => 'Traffic';
+
+  @override
+  String get publicTransportOption => 'Public Transport';
+
+  @override
+  String get applyChanges => 'Apply Changes';
+
+  @override
+  String get selectedLocation => 'Selected Location';
+
+  @override
+  String get viewAction => 'View';
+
+  @override
+  String get routeAction => 'Route';
+
+  @override
+  String get destinationTitle => 'Destination';
+
+  @override
+  String get clearDestinationTooltip => 'Clear destination';
+
+  @override
+  String get currentLocationTooltip => 'Current location';
+
+  @override
+  String get styleDefault => 'Default';
+
+  @override
+  String get styleNight => 'Night';
+
+  @override
+  String get styleNightBlue => 'Night Blue';
+
+  @override
+  String get styleUber => 'Uber';
+
+  @override
+  String get stylePersonal => 'Personal';
+
+  @override
+  String get currentLocationMarkerTitle => 'Current location';
+
+  @override
+  String get currentLocationMarkerSnippet => 'Current place';
+
+  @override
+  String get destinationLocationMarkerTitle => 'Destination location';
+
+  @override
+  String get destinationLocationMarkerSnippet => 'Destination place';
 }

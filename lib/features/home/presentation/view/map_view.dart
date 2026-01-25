@@ -7,6 +7,7 @@ import 'package:flutter_maps_app/core/model/map_models.dart';
 import 'package:flutter_maps_app/core/model/response/directions/compute_routes_response.dart';
 import 'package:flutter_maps_app/features/home/presentation/bloc/map_bloc.dart';
 import 'package:flutter_maps_app/features/search_place/presentation/view/search_place_view.dart';
+import 'package:flutter_maps_app/l10n/app_localizations.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 part '../widgets/map_widget.dart';
@@ -55,6 +56,8 @@ class _MapViewState extends State<MapView> {
         SetOriginMarkerEvent(
           lat: state.position!.latitude,
           lng: state.position!.longitude,
+          title: AppLocalizations.of(context)!.currentLocationMarkerTitle,
+          snippet: AppLocalizations.of(context)!.currentLocationMarkerSnippet,
         ),
       ),
       child: Scaffold(
@@ -118,7 +121,7 @@ class _MapViewState extends State<MapView> {
             true => FloatingActionButton(
               heroTag: 'Location',
               onPressed: _goToOrigin,
-              tooltip: 'Current location',
+              tooltip: AppLocalizations.of(context)!.currentLocationTooltip,
               backgroundColor: const Color(0xFF4285F4),
               child: const Icon(Icons.my_location, color: Colors.white),
             ),

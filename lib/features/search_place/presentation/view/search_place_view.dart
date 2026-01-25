@@ -6,6 +6,7 @@ import 'package:flutter_maps_app/core/model/map_models.dart';
 import 'package:flutter_maps_app/core/model/response/places/place_search_result.dart';
 import 'package:flutter_maps_app/features/drag_map/presentation/view/drag_map_view.dart';
 import 'package:flutter_maps_app/features/search_place/presentation/bloc/search_place_bloc.dart';
+import 'package:flutter_maps_app/l10n/app_localizations.dart';
 
 class SearchPlacePage extends StatelessWidget {
   const SearchPlacePage({required this.lat, required this.lng, super.key});
@@ -52,9 +53,9 @@ class SearchPlaceView extends HookWidget {
       appBar: AppBar(
         foregroundColor: Colors.white,
         backgroundColor: const Color(0xFF2C2C2C),
-        title: const Text(
-          'Buscar dirección',
-          style: TextStyle(color: Colors.white),
+        title: Text(
+          AppLocalizations.of(context)!.searchAddressTitle,
+          style: const TextStyle(color: Colors.white),
         ),
       ),
       body: Padding(
@@ -68,7 +69,7 @@ class SearchPlaceView extends HookWidget {
               decoration: InputDecoration(
                 border: .none,
                 fillColor: const Color(0xFF2C2C2C),
-                hintText: 'Buscar dirección o lugar...',
+                hintText: AppLocalizations.of(context)!.searchAddressHint,
                 contentPadding: const .symmetric(horizontal: 16),
                 hintStyle: const TextStyle(color: Colors.white54),
                 prefixIcon: const Icon(Icons.search, color: Color(0xFF4285F4)),
@@ -96,9 +97,9 @@ class SearchPlaceView extends HookWidget {
                 shape: RoundedRectangleBorder(borderRadius: .circular(16)),
               ),
               icon: const Icon(Icons.map, size: 22),
-              label: const Text(
-                'Seleccionar ubicación en el mapa',
-                style: TextStyle(fontSize: 16, fontWeight: .w500),
+              label: Text(
+                AppLocalizations.of(context)!.selectLocationOnMap,
+                style: const TextStyle(fontSize: 16, fontWeight: .w500),
               ),
             ),
             Expanded(

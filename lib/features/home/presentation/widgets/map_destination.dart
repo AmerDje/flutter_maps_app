@@ -15,7 +15,8 @@ class MapDestination extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final currentAddress = context.select<MapBloc, String>(
-      (bloc) => bloc.state.address ?? 'Ubicación seleccionada',
+      (bloc) =>
+          bloc.state.address ?? AppLocalizations.of(context)!.selectedLocation,
     );
 
     final buttonOptions = [
@@ -23,13 +24,13 @@ class MapDestination extends StatelessWidget {
         function: onGoToDestination,
         backgroundColor: const Color(0xFF3C4043),
         icon: Icons.place,
-        text: 'Ver',
+        text: AppLocalizations.of(context)!.viewAction,
       ),
       (
         function: onCalculateRoute,
         backgroundColor: const Color(0xFF4285F4),
         icon: Icons.directions_car,
-        text: 'Ruta',
+        text: AppLocalizations.of(context)!.routeAction,
       ),
     ];
 
@@ -62,9 +63,12 @@ class MapDestination extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: .start,
                       children: <Widget>[
-                        const Text(
-                          'Destino',
-                          style: TextStyle(color: Colors.white54, fontSize: 12),
+                        Text(
+                          AppLocalizations.of(context)!.destinationTitle,
+                          style: const TextStyle(
+                            color: Colors.white54,
+                            fontSize: 12,
+                          ),
                         ),
                         Text(
                           currentAddress,
@@ -81,7 +85,9 @@ class MapDestination extends StatelessWidget {
                   IconButton(
                     icon: const Icon(Icons.close, color: Colors.white54),
                     onPressed: onClearMap,
-                    tooltip: 'Limpiar destino',
+                    tooltip: AppLocalizations.of(
+                      context,
+                    )!.clearDestinationTooltip,
                   ),
                 ],
               ),

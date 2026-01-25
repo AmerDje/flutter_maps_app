@@ -28,9 +28,9 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     updatedMarkers[markerId] = Marker(
       markerId: markerId,
       position: LatLng(event.lat, event.lng),
-      infoWindow: const InfoWindow(
-        title: 'Current location',
-        snippet: 'Current place',
+      infoWindow: InfoWindow(
+        title: event.title,
+        snippet: event.snippet,
       ),
     );
 
@@ -52,9 +52,9 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     updatedMarkers[markerId] = Marker(
       markerId: markerId,
       position: LatLng(event.lat, event.lng),
-      infoWindow: const InfoWindow(
-        title: 'Destination location',
-        snippet: 'Destination place',
+      infoWindow: InfoWindow(
+        title: event.title,
+        snippet: event.snippet,
       ),
     );
 

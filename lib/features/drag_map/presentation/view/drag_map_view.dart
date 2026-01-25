@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_maps_app/core/bloc/settings_bloc.dart';
 import 'package:flutter_maps_app/core/client/maps_client.dart';
 import 'package:flutter_maps_app/features/drag_map/presentation/bloc/drag_map_bloc.dart';
+import 'package:flutter_maps_app/l10n/app_localizations.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 part '../widgets/address_section.dart';
@@ -71,9 +72,9 @@ class _DragMapViewState extends State<DragMapView> {
         appBar: AppBar(
           backgroundColor: const Color(0xFF2C2C2C),
           foregroundColor: Colors.white,
-          title: const Text(
-            'Confirmar Ubicación',
-            style: TextStyle(color: Colors.white, fontSize: 18),
+          title: Text(
+            AppLocalizations.of(context)!.confirmLocation,
+            style: const TextStyle(color: Colors.white, fontSize: 18),
           ),
         ),
         body: Stack(

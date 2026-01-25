@@ -17,11 +17,11 @@ class _MapStyleBottomSheet extends HookWidget {
     final checkTransport = useState(showTransport);
 
     final styleOptions = <({String title, MapMode mode})>[
-      (title: 'Default', mode: .none),
-      (title: 'Night', mode: .night),
-      (title: 'Night blue', mode: .nightBlue),
-      (title: 'Uber', mode: .uber),
-      (title: 'Personal', mode: .personal),
+      (title: AppLocalizations.of(context)!.styleDefault, mode: .none),
+      (title: AppLocalizations.of(context)!.styleNight, mode: .night),
+      (title: AppLocalizations.of(context)!.styleNightBlue, mode: .nightBlue),
+      (title: AppLocalizations.of(context)!.styleUber, mode: .uber),
+      (title: AppLocalizations.of(context)!.stylePersonal, mode: .personal),
     ];
 
     return SizedBox(
@@ -37,10 +37,10 @@ class _MapStyleBottomSheet extends HookWidget {
                 Row(
                   spacing: 12,
                   children: <Widget>[
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Estilo de Mapa',
-                        style: TextStyle(
+                        AppLocalizations.of(context)!.mapStyleTitle,
+                        style: const TextStyle(
                           fontSize: 24,
                           fontWeight: .bold,
                           color: Colors.white,
@@ -53,9 +53,9 @@ class _MapStyleBottomSheet extends HookWidget {
                     ),
                   ],
                 ),
-                const Text(
-                  'Selecciona una apariencia para tu navegación.',
-                  style: TextStyle(color: Colors.white54, fontSize: 14),
+                Text(
+                  AppLocalizations.of(context)!.mapStyleSubtitle,
+                  style: const TextStyle(color: Colors.white54, fontSize: 14),
                 ),
               ],
             ),
@@ -101,9 +101,9 @@ class _MapStyleBottomSheet extends HookWidget {
                 backgroundColor: const Color(0xFF4285F4),
                 shape: RoundedRectangleBorder(borderRadius: .circular(12)),
               ),
-              child: const Text(
-                'Aplicar Cambios',
-                style: TextStyle(fontSize: 16, fontWeight: .w500),
+              child: Text(
+                AppLocalizations.of(context)!.applyChanges,
+                style: const TextStyle(fontSize: 16, fontWeight: .w500),
               ),
             ),
           ],
@@ -222,8 +222,10 @@ class _MapOptionsSection extends StatelessWidget {
               Expanded(
                 child: Text(
                   switch (item) {
-                    .traffic => 'Tráfico',
-                    .transport => 'Transporte público',
+                    .traffic => AppLocalizations.of(context)!.trafficOption,
+                    .transport => AppLocalizations.of(
+                      context,
+                    )!.publicTransportOption,
                   },
                   style: const TextStyle(color: Colors.white, fontSize: 16),
                 ),
