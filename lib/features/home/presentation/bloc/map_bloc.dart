@@ -178,13 +178,18 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _onClearMap(ClearMapEvent event, Emitter<MapState> emit) {
+    final updatedMarkers = Map<MarkerId, Marker>.from(state.markers)
+      ..remove(MapMarkerIds.destination);
+
     emit(
       state.copyWith(
+        markers: updatedMarkers,
         polylines: <PolylineId, Polyline>{},
         clearRouteData: true,
         clearError: true,
         clearDestination: true,
-      )..copyWith(isCurrentLocation: false),
+        isCurrentLocation: false,
+      ),
     );
   }
 }
