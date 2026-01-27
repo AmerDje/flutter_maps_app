@@ -4,6 +4,7 @@ import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart';
 import 'package:flutter_maps_app/core/client/i_maps_client.dart';
 import 'package:flutter_maps_app/core/error/exceptions.dart';
 import 'package:flutter_maps_app/core/model/map_models.dart';
@@ -35,7 +36,9 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         title: event.title,
         snippet: event.snippet,
       ),
-      icon: BitmapDescriptor.defaultMarkerWithHue(MapMarkerColors.origin),
+      icon: BitmapDescriptor.defaultMarkerWithHue(
+        MapMarkerColors.origin,
+      ), //BitmapDescriptor.asset(ImageConfiguration(size: Size(1, 1)), "assets/images/origin.png")
     );
 
     emit(

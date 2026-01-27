@@ -1,12 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:flutter_maps_app/core/bloc/settings_bloc.dart';
-import 'package:flutter_maps_app/core/model/map_models.dart';
-import 'package:flutter_maps_app/l10n/app_localizations.dart';
+part of '../view/map_view.dart';
 
-class MapStyleBottomSheet extends HookWidget {
-  const MapStyleBottomSheet({super.key});
+class _MapStyleBottomSheet extends HookWidget {
+  const _MapStyleBottomSheet();
 
   @override
   Widget build(BuildContext context) {
