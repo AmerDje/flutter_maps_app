@@ -80,9 +80,17 @@ class _MapViewState extends State<MapView> {
               return SizedBox.fromSize(
                 size: Size(size.width, size.height),
                 child: BlocListener<MapBloc, MapState>(
+                  listenWhen: (previous, current) =>
+                      previous.destination != current.destination ||
+                      previous.routeData != current.routeData,
                   listener: (_, mapState) {
                     if (mapState.errorMessage != null) {
                       showErrorSnackBar(context, mapState.errorMessage!);
+                    }
+
+                    // Only go to destination if we are NOT currently viewing a route
+                    if (mapState.destination != null && !_isRouteActivated) {
+                      _goToDestination();
                     }
 
                     if (mapState.polylines.isNotEmpty && _isRouteActivated) {

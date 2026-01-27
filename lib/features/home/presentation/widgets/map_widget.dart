@@ -173,7 +173,6 @@ class MapWidget extends StatelessWidget {
           isCurrentLocation: isCurrentLocation,
         ),
       );
-      Future.delayed(const Duration(seconds: 1), onGoToDestination);
     }
   }
 

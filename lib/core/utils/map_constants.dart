@@ -17,6 +17,6 @@ abstract final class MapMarkerColors {
   /// Color hue for origin marker (Azure blue).
   static const double origin = BitmapDescriptor.hueAzure;
 
-  /// Color hue for destination marker (Red).
-  static const double destination = BitmapDescriptor.hueRed;
+  /// Color hue for destination marker (Green).
+  static const double destination = BitmapDescriptor.hueGreen;
 }
