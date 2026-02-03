@@ -1,27 +1,43 @@
 part of '../view/map_view.dart';
 
-class _MapStyleBottomSheet extends HookWidget {
+class _MapStyleBottomSheet extends StatefulWidget {
   const _MapStyleBottomSheet();
 
   @override
-  Widget build(BuildContext context) {
-    final (mapMode, showTraffic, showTransport) = context.select(
-      (SettingsBloc bloc) {
-        final state = bloc.state;
-        return (state.mapMode, state.showTraffic, state.showTransport);
-      },
-    );
+  State<_MapStyleBottomSheet> createState() => _MapStyleBottomSheetState();
+}
 
-    final checkMapMode = useState(mapMode);
-    final checkTraffic = useState(showTraffic);
-    final checkTransport = useState(showTransport);
+class _MapStyleBottomSheetState extends State<_MapStyleBottomSheet> {
+  late MapMode _checkMapMode;
+  late bool _checkTraffic;
+  late bool _checkTransport;
+
+  @override
+  void initState() {
+    super.initState();
+    final state = context.read<SettingsBloc>().state;
+    _checkMapMode = state.mapMode;
+    _checkTraffic = state.showTraffic;
+    _checkTransport = state.showTransport;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Note: We don't watch for bloc changes here to preserve the "cancelable" nature of the sheet.
+    // If we watched, external updates would overwrite the user's pending selection.
 
     final styleOptions = <({String title, MapMode mode})>[
       (title: AppLocalizations.of(context)!.styleDefault, mode: .none),
       (title: AppLocalizations.of(context)!.styleNight, mode: .night),
-      (title: AppLocalizations.of(context)!.styleNightBlue, mode: .nightBlue),
+      (
+        title: AppLocalizations.of(context)!.styleNightBlue,
+        mode: .nightBlue,
+      ),
       (title: AppLocalizations.of(context)!.styleUber, mode: .uber),
-      (title: AppLocalizations.of(context)!.stylePersonal, mode: .personal),
+      (
+        title: AppLocalizations.of(context)!.stylePersonal,
+        mode: .personal,
+      ),
     ];
 
     return SizedBox(
@@ -71,8 +87,9 @@ class _MapStyleBottomSheet extends HookWidget {
                           title: item.title,
                           imagePath: item.mode.imagePath,
                           mode: item.mode,
-                          isSelected: checkMapMode.value == item.mode,
-                          onTap: () => checkMapMode.value = item.mode,
+                          isSelected: _checkMapMode == item.mode,
+                          onTap: () =>
+                              setState(() => _checkMapMode = item.mode),
                         ),
                     ],
                   ),
@@ -81,10 +98,12 @@ class _MapStyleBottomSheet extends HookWidget {
                   ),
                   SliverToBoxAdapter(
                     child: _MapOptionsSection(
-                      showTraffic: checkTraffic.value,
-                      showTransport: checkTransport.value,
-                      onTrafficChanged: (val) => checkTraffic.value = val,
-                      onTransportChanged: (val) => checkTransport.value = val,
+                      showTraffic: _checkTraffic,
+                      showTransport: _checkTransport,
+                      onTrafficChanged: (val) =>
+                          setState(() => _checkTraffic = val),
+                      onTransportChanged: (val) =>
+                          setState(() => _checkTransport = val),
                     ),
                   ),
                 ],
@@ -92,7 +111,7 @@ class _MapStyleBottomSheet extends HookWidget {
             ),
             ElevatedButton(
               onPressed: () => Navigator.of(context).pop(
-                (checkMapMode.value, checkTraffic.value, checkTransport.value),
+                (_checkMapMode, _checkTraffic, _checkTransport),
               ),
               style: ElevatedButton.styleFrom(
                 foregroundColor: Colors.white,

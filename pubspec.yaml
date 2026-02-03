@@ -13,7 +13,6 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
-  flutter_hooks: ^0.21.3+1
   flutter_localizations:
     sdk: flutter
   geolocator: ^14.0.2

@@ -126,8 +126,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
       // 2. Decode them all in ONE background isolate call
       final pointList = await compute(
-        _decodeAllPolylines,
-        allEncodedPoints,
+        _decodeAllPolylines, // The function to run
+        allEncodedPoints, // The argument passed to that function
       );
 
       // Snap the polyline to the exact marker locations

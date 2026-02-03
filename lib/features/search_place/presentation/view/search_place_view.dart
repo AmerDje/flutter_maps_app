@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
+
 import 'package:flutter_maps_app/core/client/i_maps_client.dart';
 import 'package:flutter_maps_app/core/model/map_models.dart';
 import 'package:flutter_maps_app/core/model/response/places/place_search_result.dart';
@@ -26,28 +26,48 @@ class SearchPlacePage extends StatelessWidget {
   }
 }
 
-class SearchPlaceView extends HookWidget {
+class SearchPlaceView extends StatefulWidget {
   const SearchPlaceView({required this.lat, required this.lng, super.key});
 
   final double lat;
   final double lng;
 
   @override
-  Widget build(BuildContext context) {
-    final showCancelButton = useState(false);
-    final textController = useTextEditingController();
+  State<SearchPlaceView> createState() => _SearchPlaceViewState();
+}
 
+class _SearchPlaceViewState extends State<SearchPlaceView> {
+  late final TextEditingController _textController;
+  bool _showCancelButton = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _textController = TextEditingController();
+    _textController.addListener(_onTextChanged);
+  }
+
+  @override
+  void dispose() {
+    _textController
+      ..removeListener(_onTextChanged)
+      ..dispose();
+    super.dispose();
+  }
+
+  void _onTextChanged() {
+    final shouldShow = _textController.text.isNotEmpty;
+    if (_showCancelButton != shouldShow) {
+      setState(() => _showCancelButton = shouldShow);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final textFieldBorder = OutlineInputBorder(
       borderRadius: .circular(16),
       borderSide: const BorderSide(width: 2, color: Color(0xFF4285F4)),
     );
-
-    useEffect(() {
-      textController.addListener(() {
-        showCancelButton.value = textController.text.isNotEmpty;
-      });
-      return null;
-    }, []);
 
     return Scaffold(
       backgroundColor: const Color(0xFF1E1E1E),
@@ -65,7 +85,7 @@ class SearchPlaceView extends HookWidget {
           spacing: 16,
           children: <Widget>[
             TextField(
-              controller: textController,
+              controller: _textController,
               style: const TextStyle(color: Colors.white),
               decoration: InputDecoration(
                 border: .none,
@@ -76,11 +96,11 @@ class SearchPlaceView extends HookWidget {
                 prefixIcon: const Icon(Icons.search, color: Color(0xFF4285F4)),
                 focusedBorder: textFieldBorder,
                 enabledBorder: textFieldBorder,
-                suffixIcon: showCancelButton.value
+                suffixIcon: _showCancelButton
                     ? IconButton(
                         icon: const Icon(Icons.cancel, color: Colors.white54),
                         onPressed: () {
-                          textController.clear();
+                          _textController.clear();
                           _onSearchPlace(context);
                         },
                       )
@@ -139,7 +159,7 @@ class SearchPlaceView extends HookWidget {
                             text: TextSpan(
                               children: _highlightOccurrences(
                                 place.name,
-                                textController.text,
+                                _textController.text,
                               ),
                               style: const TextStyle(
                                 color: Colors.white,
@@ -175,7 +195,10 @@ class SearchPlaceView extends HookWidget {
 
   void _onSearchPlace(BuildContext context, {String? value}) {
     context.read<SearchPlaceBloc>().add(
-      SearchPlaceQueryEvent(query: value ?? '', position: (lat: lat, lng: lng)),
+      SearchPlaceQueryEvent(
+        query: value ?? '',
+        position: (lat: widget.lat, lng: widget.lng),
+      ),
     );
   }
 
@@ -195,7 +218,7 @@ class SearchPlaceView extends HookWidget {
     final result = await Navigator.push(
       context,
       MaterialPageRoute<DragMapData>(
-        builder: (_) => DragMapPage(lat: lat, lng: lng),
+        builder: (_) => DragMapPage(lat: widget.lat, lng: widget.lng),
       ),
     );
     if (result != null && context.mounted) _returnToMapScreen(context, result);
@@ -217,7 +240,7 @@ class SearchPlaceView extends HookWidget {
     _returnToMapScreen(
       context,
       DragMapData(
-        position: (lat: lat, lng: lng),
+        position: (lat: widget.lat, lng: widget.lng),
         formattedAddress: AppLocalizations.of(
           context,
         )!.currentLocationMarkerTitle,
